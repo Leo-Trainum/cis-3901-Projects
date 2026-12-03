@@ -1,0 +1,279 @@
+---
+title: "Challenge Project: Fairness Data"
+subtitle: "CIS-3901 · Challenge Project"
+author: "Your Name"
+date: today
+format:
+  html:
+    toc: true
+    code-fold: false
+    embed-resources: true
+execute:
+  echo: true
+  warning: false
+  message: false
+editor: 
+  markdown: 
+    wrap: 72
+---
+
+::: callout-important
+## Edit the code in the script. The report and the slides only read it.
+
+The code lives in `scripts/cp_fairness.R`. Your words (questions,
+findings, limits) live in the report and the slides. Keep the code
+chunks here empty: on render, each one runs the script's code, so code
+typed into them is ignored. Fix the code in the script.
+:::
+
+```{r}
+#| label: project-root
+#| include: false
+# The report runs from reports/; this makes the code run from the project
+# folder, so the script's paths (data/...) work here too.
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+```
+
+```{r}
+#| label: read-script
+#| include: false
+# All the code lives in the script. Each empty chunk below takes the code
+# with that "## ---- name ----" label there, and shows it with its output.
+print(getwd())
+print(file.exists("scripts/cp_fairness.R"))
+knitr::read_chunk(if (file.exists("scripts/cp_fairness.R")) "scripts/cp_fairness.R" else "../scripts/cp_fairness.R")
+```
+
+```{r}
+#| label: setup
+#| include: false
+```
+
+```{r}
+#| label: helpers
+#| include: false
+```
+
+```{=html}
+<!--
+How to use this template
+- Replace every line that starts with "WRITE:" with your own sentences.
+- Replace "Your Name" above (a first name or initials is fine: this page is
+  public).
+- Replace each fig-alt with one sentence on what the reader should see in
+  YOUR figure.
+- Change code only in the script, never here: code typed into a chunk here
+  is ignored on render (the chunk runs the script's code).
+- Render, then commit and push (project page).
+-->
+```
+
+## Questions
+
+1.  Do residents with higher education have a higher average income?
+2.  Within each education level, what share of women and men earn more
+    than \$50,000?
+3.  Within each education level, what share of women and of men work
+    full-time (35 or more hours a week)
+
+### Changes from my approved proposal
+
+Questions 2 and 3 changed to the recommended questions from the
+professor because of overlap with question 1.
+
+## Data
+
+My fairness data is based off of the acs_income_nc which has 5,000 rows
+with each row being a single North Carolina Resident. This data was
+taken from the U.S. Census Bureau.
+
+```{r}
+#| label: data
+```
+
+### Data move 1
+
+```{r}
+#| label: move1
+```
+
+What it does and why my question needs it:
+
+Move1 creates groups reasonable groups based on education level and is
+needed because all 3 of my questions look for differences between
+education levels.
+
+### Data move 2
+
+<!-- Not using move 2 or 3? Delete its heading, chunk and line. -->
+
+```{r}
+#| label: move2
+```
+
+What it does and why my question needs it:
+
+This move creates the median income of each education level which is the
+best way to compare each education group for question 1.
+
+### Data move 3
+
+```{r}
+#| label: move3
+```
+
+What it does and why my question needs it:
+
+This move creates objects which can then be used to help label my
+graphs. This is needed because graph readability can make it much easier
+to understand the data presented.
+
+### Data move 4
+
+```{r}
+#| label: move4
+```
+
+What it does and why my question needs it:
+
+Move 4 is derived from move 1 not move 3 and creates groups based on
+gender which is needed for question, which asks about breakdowns by
+gender.
+
+### Data move 5
+
+```{r}
+#| label: move5
+```
+
+What it does and why my question needs it:
+
+Move 5 is also based on move 1 but instead filters by hours worked. This
+is needed for question 3 to compare the working hours of each education
+level and gender.
+
+```{r}
+#| label: prepared
+#| include: false
+```
+
+## Figures
+
+### Residents with College Degrees have a Higher Median Income 
+
+```{r}
+#| label: fig1
+#| echo: false
+#| fig-alt: "Dot-and-line chart of median income by education group, with Graduate degrees highest at about $70,000 and less than high school lowest at about $18,000."
+```
+
+Grammar line:\
+One row per education group, education group = x axis and color, median
+income = y axis. Highest median income = triangle
+
+What it shows:\
+As education level increases, median income tends to increase as well.
+
+### Income Varies Based on Gender and Education Level
+
+```{r}
+#| label: fig2
+#| echo: false
+#| fig-alt: "Faceted bar chart with one panel per education group, comparing the percent of women and men earning more than $50,000. Men tend to have higher income at every education level."
+```
+
+Grammar line:\
+One row per education group and gender. Gender = x axis and fill.
+Percent earning \$50k+ = y axis.
+
+What it shows:\
+This plot shows that men tend to have a higher income across every
+education level/group.
+
+### Residents with College Degrees Tend to Work More
+
+```{r}
+#| label: fig3
+#| echo: false
+#| fig-alt: "Dot plot with one pair of dots per education group, showing the percent of women (circles) and men (triangles) who work 35 or more hours a week. Men tend to work more hours a week at every education level."
+```
+
+Grammar line:\
+One row per education group and gender. Percentage full time = x axis.
+Education group = y axis. Gender = color and shape
+
+What it shows: \
+This plot reveals that the more educated you are the more hours you tend
+to work, and that men tend to work more across all education levels.
+
+## Integrity audit
+
+```{=html}
+<!-- One row per final figure: at least two of the 14 codes (project page,
+Reference), one fix you made, and why. -->
+```
+
+| Figure | Codes it meets (at least two) | One fix I made | Why |
+|----|----|----|----|
+| 1 | I2, D4 | I had to fix the color | it couldn't pass the color check a bunch of times |
+| 2 | I4, I1, I5 | Had to make the scale a fixed one | Comparisons between the groups was much harder with a free scale. |
+| 3 | D4, I4, D3 | I had to make the men's and women's points different symbols | With out the different symbols color would be the only clue for each genders on the graph. |
+
+### Color check
+
+```{r}
+#| label: color-checks
+#| echo: false
+```
+
+### Before and after
+
+```{=html}
+<!-- Left: fig_before (the earlier version, in the script). Right: the
+final version: change fig1 in ref.label below to the figure it matches. -->
+```
+
+```{r}
+#| label: before-and-after
+#| ref.label: [fig_before, fig2]
+#| echo: false
+#| layout-ncol: 2
+#| fig-alt:
+#|   - "WRITE: one sentence on the earlier version"
+#|   - "WRITE: one sentence on the final version"
+```
+
+How the change alters what a reader sees:\
+The first figure (fig_before) only shows what percentage of residents
+earns above and below \$50,000 a year, but the second figure (fig2) goes
+much deeper by also splitting into groups based on gender and education
+level. This allows for a more questions to be answered than just, 'how
+many people make more than 50k?'
+
+## Limits
+
+Our data can't tell what causes the differences in income or hours
+worked, only that there is one. Any small groups for education were
+combined into reasonable groups of education. The data also can't tell
+us information from the US as a whole as we only have NC residents in
+our data.\
+
+## Why it matters
+
+These findings mean that if you are a man, there is a good chance you
+make more, but also work more, than a woman with a similar amount of
+education. The opposite is true for the women reading.\
+
+## Sources
+
+The only dataset I used was the one provided (acs_income_nc)
+
+## Acknowledgments
+
+\
+geeksforgeeks.org was extremely helpful along with stackoverflow.com and
+ggplot2.tidyverse.org\
+
+## AI use
+
+I did not use AI for this project.

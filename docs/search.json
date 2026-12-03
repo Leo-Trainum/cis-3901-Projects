@@ -376,5 +376,145 @@
     "title": "CIS-3901 Module 13",
     "section": "Gender Income Breakdown",
     "text": "Gender Income Breakdown\n\n\n\n\n\n\n\n\n\nFigure 2"
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html",
+    "href": "reports/cp_fairness_report.html",
+    "title": "Challenge Project: Fairness Data",
+    "section": "",
+    "text": "ImportantEdit the code in the script. The report and the slides only read it.\n\n\n\nThe code lives in scripts/cp_fairness.R. Your words (questions, findings, limits) live in the report and the slides. Keep the code chunks here empty: on render, each one runs the script’s code, so code typed into them is ignored. Fix the code in the script."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#questions",
+    "href": "reports/cp_fairness_report.html#questions",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Questions",
+    "text": "Questions\n\nDo residents with higher education have a higher average income?\nWithin each education level, what share of women and men earn more than $50,000?\nWithin each education level, what share of women and of men work full-time (35 or more hours a week)\n\n\nChanges from my approved proposal\nQuestions 2 and 3 changed to the recommended questions from the professor because of overlap with question 1."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#data",
+    "href": "reports/cp_fairness_report.html#data",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Data",
+    "text": "Data\nMy fairness data is based off of the acs_income_nc which has 5,000 rows with each row being a single North Carolina Resident. This data was taken from the U.S. Census Bureau.\n\nput_in_place(\"fairness.csv\")\n\nfairness &lt;- read_csv(\"data/fairness.csv\", show_col_types = FALSE)\n\nif (looks_damaged(fairness)) {\n  stop(\"Your data file looks damaged (each row in one column): it may \",\n       \"have been re-saved by a spreadsheet app. Ask your instructor for a \",\n       \"fresh copy.\", call. = FALSE)\n}\n\n# Your columns (name, type, how many different values, how many missing).\n# Your data describe people by sensitive attributes: describe groups\n# respectfully, and show small groups with their n.\nshow_columns(fairness)\n\n# A tibble: 12 × 4\n   column            type      values missing\n   &lt;chr&gt;             &lt;chr&gt;      &lt;int&gt;   &lt;int&gt;\n 1 person_id         numeric     5000       0\n 2 age               numeric       73       0\n 3 sex               character      2       0\n 4 race              character      9       0\n 5 marital_status    character      5       0\n 6 class_of_worker   character      8       0\n 7 education         character     24       0\n 8 occupation_code   numeric      442       0\n 9 birthplace_code   numeric      145       0\n10 relationship_code numeric       17       0\n11 hours_per_week    numeric       75       0\n12 income            numeric      990       0\n\n\n\nData move 1\n\n# Why my question needs this: This creates the groups based on education level split into reasonable sections \nmove1 &lt;- fairness %&gt;% \n  mutate(\n    edu_group = fct_collapse(education,\n      \"Less than High School\" =c(\"Grade 9\", \"Grade 8\", \"Grade 2\", \"Grade 6\", \"Grade 4\",\n                                 \"Nursery school, preschool\", \"Grade 1\", \"No schooling completed\",\n                                 \"12th grade - no diploma\", \"Grade 11\", \"Grade 10\", \"Grade 3\",\n                                 \"Grade 7\", \"Kindergarten\", \"Grade 5\"),\n      \"High School\" = c(\"GED or alternative credential\", \"Regular high school diploma\"),\n      \"Some College / Associate\" = c(\"1 or more years of college credit, no degree\",\n                                     \"Associate's degree\"),\n      \"Bachelor's Degree\" = \"Bachelor's degree\",\n      \"Graduate / Professional\" = c(\"Doctorate degree\", \"Master's degree\",\n      \"Professional degree beyond a bachelor's degree\")\n    )\n  )\n\n# Example: move1 &lt;- fairness %&gt;% filter(...)\n# show_change(fairness, move1, group = ...)\n\nWhat it does and why my question needs it:\nMove1 creates groups reasonable groups based on education level and is needed because all 3 of my questions look for differences between education levels.\n\n\nData move 2\n\n\n# Why my question needs this: This is a move that generates the median, 1st quartile and 3rd quartile which allows our q1 comparison to take place\nmove2 &lt;- move1 %&gt;%\n  filter(!is.na(edu_group), !is.na(income)) %&gt;%\n  group_by(edu_group) %&gt;%\n  summarize(\n    n = n(),\n    median_income = median(income),\n    Q25 = quantile(income, 0.25),\n    Q75 = quantile(income, 0.75)\n  )\n\n# Example: move2 &lt;- move1 %&gt;% mutate(...)\n# show_change(move1, move2, group = ...)\n\nWhat it does and why my question needs it:\nThis move creates the median income of each education level which is the best way to compare each education group for question 1.\n\n\nData move 3\n\n# Why my question needs this: This move adds labels to my data for better graph readability\nsmall_n = 100\nmove3 &lt;- move2 %&gt;%\n  arrange(edu_group) %&gt;%\n  mutate(\n    is_top  = median_income == max(median_income),\n    x_label = paste0(edu_group, \"\\nn = \", scales::comma(n),\n                     if_else(n &lt; small_n, \" (small group)\", \"\")),\n    x_label = factor(x_label, levels = x_label)   # keeps the education order\n  )\n\n# Example: move3 &lt;- move2 %&gt;% filter(...)\n# show_change(move2, move3, group = ...)\n\nWhat it does and why my question needs it:\nThis move creates objects which can then be used to help label my graphs. This is needed because graph readability can make it much easier to understand the data presented.\n\n\nData move 4\n\n# Because moves 2 and 3 collapse the data, I need different moves for my fig2\n#the move is done to make groups by sex which is what the question examines\nmove4 &lt;- move1 %&gt;%\n  filter(!is.na(edu_group), !is.na(sex), !is.na(income)) %&gt;%\n  group_by(edu_group, sex) %&gt;%\n  summarize(\n    n      = n(),\n    n_high = sum(income &gt; 50000),\n    rate   = n_high / n,\n    .groups = \"drop\"\n  ) %&gt;%\n  mutate(\n    label = paste0(scales::percent(rate, accuracy = 0.1),\n                   \"\\nn = \", scales::comma(n),\n                   if_else(n &lt; small_n, \"\\n(small group)\", \"\"))\n  )\n\nWhat it does and why my question needs it:\nMove 4 is derived from move 1 not move 3 and creates groups based on gender which is needed for question, which asks about breakdowns by gender.\n\n\nData move 5\n\n# I have to make another move because my q3 needs grouping and filtering by hours_per_week\n# but doesn't need the median income filters which collapse the table\nmove5 &lt;- move1 %&gt;%\n  filter(!is.na(edu_group), !is.na(sex), !is.na(hours_per_week)) %&gt;%\n  group_by(edu_group, sex) %&gt;%\n  summarize(\n    n       = n(),\n    n_full  = sum(hours_per_week &gt;= 35),\n    rate    = n_full / n,\n    .groups = \"drop\"\n  ) %&gt;%\n  group_by(edu_group) %&gt;%\n  mutate(higher = rate == max(rate)) %&gt;%   # which dot in each pair is further right\n  ungroup() %&gt;%\n  mutate(\n    # name the sex only on the top row (direct labeling without a legend)\n    sex_tag = if_else(edu_group == levels(edu_group)[1], paste0(sex, \" \"), \"\"),\n    label   = paste0(sex_tag, scales::percent(rate, accuracy = 0.1),\n                     \"\\nn = \", scales::comma(n),\n                     if_else(n &lt; small_n, \" (small group)\", \"\"))\n  )\n\nWhat it does and why my question needs it:\nMove 5 is also based on move 1 but instead filters by hours worked. This is needed for question 3 to compare the working hours of each education level and gender."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#figures",
+    "href": "reports/cp_fairness_report.html#figures",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Figures",
+    "text": "Figures\n\nResidents with College Degrees have a Higher Median Income\n\n\n\n\n\n\n\n\n\nGrammar line:\nOne row per education group, education group = x axis and color, median income = y axis. Highest median income = triangle\nWhat it shows:\nAs education level increases, median income tends to increase as well.\n\n\nIncome Varies Based on Gender and Education Level\n\n\n\n\n\n\n\n\n\nGrammar line:\nOne row per education group and gender. Gender = x axis and fill. Percent earning $50k+ = y axis.\nWhat it shows:\nThis plot shows that men tend to have a higher income across every education level/group.\n\n\nResidents with College Degrees Tend to Work More\n\n\n\n\n\n\n\n\n\nGrammar line:\nOne row per education group and gender. Percentage full time = x axis. Education group = y axis. Gender = color and shape\nWhat it shows:\nThis plot reveals that the more educated you are the more hours you tend to work, and that men tend to work more across all education levels."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#integrity-audit",
+    "href": "reports/cp_fairness_report.html#integrity-audit",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Integrity audit",
+    "text": "Integrity audit\n\n\n\n\n\n\n\n\n\n\nFigure\nCodes it meets (at least two)\nOne fix I made\nWhy\n\n\n\n\n1\nI2, D4\nI had to fix the color\nit couldn’t pass the color check a bunch of times\n\n\n2\nI4, I1, I5\nHad to make the scale a fixed one\nComparisons between the groups was much harder with a free scale.\n\n\n3\nD4, I4, D3\nI had to make the men’s and women’s points different symbols\nWith out the different symbols color would be the only clue for each genders on the graph.\n\n\n\n\nColor check\n\n\n\nfig1: 6 colors. The red-green simulations come from a validated model;\nthe blue-yellow one is an approximation.\n# A tibble: 3 × 3\n  view                      smallest_difference at_least_20\n  &lt;chr&gt;                                   &lt;dbl&gt; &lt;chr&gt;      \n1 Red-green (deuteranopia)                 20.4 Yes        \n2 Red-green (protanopia)                   36.5 Yes        \n3 Blue-yellow (approximate)                29.7 Yes        \n\nfig2: 2 colors. The red-green simulations come from a validated model;\nthe blue-yellow one is an approximation.\n# A tibble: 3 × 3\n  view                      smallest_difference at_least_20\n  &lt;chr&gt;                                   &lt;dbl&gt; &lt;chr&gt;      \n1 Red-green (deuteranopia)                122.  Yes        \n2 Red-green (protanopia)                  110.  Yes        \n3 Blue-yellow (approximate)                79.5 Yes        \n\nfig3: 2 colors. The red-green simulations come from a validated model;\nthe blue-yellow one is an approximation.\n# A tibble: 3 × 3\n  view                      smallest_difference at_least_20\n  &lt;chr&gt;                                   &lt;dbl&gt; &lt;chr&gt;      \n1 Red-green (deuteranopia)                122.  Yes        \n2 Red-green (protanopia)                  110.  Yes        \n3 Blue-yellow (approximate)                79.5 Yes        \n\n\n\n\nBefore and after\n\n\n\n\n\n\n\n\n\n\n\nHow the change alters what a reader sees:\nThe first figure (fig_before) only shows what percentage of residents earns above and below $50,000 a year, but the second figure (fig2) goes much deeper by also splitting into groups based on gender and education level. This allows for a more questions to be answered than just, ‘how many people make more than 50k?’"
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#path-b-only-if-you-chose-it",
+    "href": "reports/cp_fairness_report.html#path-b-only-if-you-chose-it",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Path B (only if you chose it)",
+    "text": "Path B (only if you chose it)\n\nHow my new tool fits the grammar of graphics: WRITE:"
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#limits",
+    "href": "reports/cp_fairness_report.html#limits",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Limits",
+    "text": "Limits\nOur data can’t tell what causes the differences in income or hours worked, only that there is one. Any small groups for education were combined into reasonable groups of education. The data also can’t tell us information from the US as a whole as we only have NC residents in our data."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#why-it-matters",
+    "href": "reports/cp_fairness_report.html#why-it-matters",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Why it matters",
+    "text": "Why it matters\nThese findings mean that if you are a man, there is a good chance you make more, but also work more, than a woman with a similar amount of education. The opposite is true for the women reading."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#sources",
+    "href": "reports/cp_fairness_report.html#sources",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Sources",
+    "text": "Sources\nThe only dataset I used was the one provided (acs_income_nc)"
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#acknowledgments",
+    "href": "reports/cp_fairness_report.html#acknowledgments",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Acknowledgments",
+    "text": "Acknowledgments\n\ngeeksforgeeks.org was extremely helpful along with stackoverflow.com and ggplot2.tidyverse.org"
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#ai-use",
+    "href": "reports/cp_fairness_report.html#ai-use",
+    "title": "Challenge Project: Fairness Data",
+    "section": "AI use",
+    "text": "AI use\nI did not use AI for this project."
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html",
+    "href": "presentations/cp_fairness_slides.html",
+    "title": "WRITE: your title",
+    "section": "",
+    "text": "Q1: Do residents with higher education have a higher average income?\nQ2: Within each education level, what share of women and men earn more than $50,000?\nQ3: Within each education level, what share of women and of men work full-time (35 or more hours a week)"
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#questions",
+    "href": "presentations/cp_fairness_slides.html#questions",
+    "title": "WRITE: your title",
+    "section": "",
+    "text": "Q1: Do residents with higher education have a higher average income?\nQ2: Within each education level, what share of women and men earn more than $50,000?\nQ3: Within each education level, what share of women and of men work full-time (35 or more hours a week)"
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#data",
+    "href": "presentations/cp_fairness_slides.html#data",
+    "title": "WRITE: your title",
+    "section": "Data",
+    "text": "Data\n\nMy fairness data is based off of the acs_income_nc which has 5,000 rows with each row being a single North Carolina Resident. This data was taken from the U.S. Census Bureau.\nMy file has 5,000 rows; after my data moves, 6.\n\nResidents with College Degrees have a Higher Median Income\n\n\n\n\n\n\n\n\n\n\n\n\nIncome Varies Based on Gender and Education Level\n\n\n\n\n\n\n\n\n\n\n\nResidents with College Degrees Tend to Work More"
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#write-finding-1-headline",
+    "href": "presentations/cp_fairness_slides.html#write-finding-1-headline",
+    "title": "WRITE: your title",
+    "section": "WRITE: finding 1 headline",
+    "text": "WRITE: finding 1 headline"
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#write-finding-2-headline",
+    "href": "presentations/cp_fairness_slides.html#write-finding-2-headline",
+    "title": "WRITE: your title",
+    "section": "WRITE: finding 2 headline",
+    "text": "WRITE: finding 2 headline"
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#write-finding-3-headline",
+    "href": "presentations/cp_fairness_slides.html#write-finding-3-headline",
+    "title": "WRITE: your title",
+    "section": "WRITE: finding 3 headline",
+    "text": "WRITE: finding 3 headline"
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#what-it-shows-and-its-limits",
+    "href": "presentations/cp_fairness_slides.html#what-it-shows-and-its-limits",
+    "title": "WRITE: your title",
+    "section": "What it shows, and its limits",
+    "text": "What it shows, and its limits\n\n\nMy plots show how education level affects different things. Fig1 shows how it affects income overall. Fig2 shows how there is a gender income difference across all educational levels. And fig3 shows how residents with higher education tend to work more and that men tend to work more than women.\nAfter joining all groups into reasonable education groups, there were mo small groups left in my data."
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#why-it-matters",
+    "href": "presentations/cp_fairness_slides.html#why-it-matters",
+    "title": "WRITE: your title",
+    "section": "Why it matters",
+    "text": "Why it matters\nThese findings mean that if you are a man, there is a good chance you make more, but also work more, than a woman with a similar amount of education. The opposite is true for the women reading."
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#sources-and-ai-use",
+    "href": "presentations/cp_fairness_slides.html#sources-and-ai-use",
+    "title": "WRITE: your title",
+    "section": "Sources and AI use",
+    "text": "Sources and AI use\n\n\nAI use: None"
   }
 ]

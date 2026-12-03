@@ -1,0 +1,128 @@
+---
+# WRITE: What is this about, and who made it? (a title that names your topic)
+title: "Leo Fairness Slides"
+author: "Leo Trainum"
+format:
+  revealjs:
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{=html}
+<!--
+About 5–7 slides that show a finding (about one minute each). Copy a `##`
+block to add one. Speaker notes are public: leave them out.
+
+Edit the code in the script. The report and the slides only read it.
+- The code lives in scripts/cp_fairness.R. No code is pasted here: code
+  typed into a chunk here is ignored on render (the chunk runs the
+  script's code). Fix figures in the script.
+- A figure appears by naming its chunk: copy a figure chunk below and
+  change ref.label to the chunk's name in the script (fig1 ... fig4).
+- Replace each WRITE: line with your own words, and each fig-alt with one
+  sentence on what the reader should see in YOUR figure.
+-->
+```
+
+```{r}
+#| label: project-root
+#| include: false
+# The slides run from presentations/; this makes the code run from the
+# project folder, so the script's paths (data/...) work here too.
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+```
+
+```{r}
+#| label: read-script
+#| include: false
+knitr::read_chunk(if (file.exists("scripts/cp_fairness.R")) "scripts/cp_fairness.R" else "../scripts/cp_fairness.R")
+```
+
+```{r}
+#| label: run-script
+#| include: false
+#| ref.label:
+#|   - setup
+#|   - helpers
+#|   - data
+#|   - move1
+#|   - move2
+#|   - move3
+#|   - move4
+#|   - move5
+#|   - prepared
+#|   - fig1
+#|   - fig2
+#|   - fig3
+```
+
+## Question(s)
+
+<!-- Your questions, naming the outcome and the groups compared. -->
+
+Q1: Do residents with higher education have a higher average income?
+
+Q2: Within each education level, what share of women and men earn more than \$50,000?
+
+Q3: Within each education level, what share of women and of men work full-time (35 or more hours a week)
+
+## Data
+
+```{=html}
+<!-- Where it's from, what one row is, how many rows, what you made or
+filtered. -->
+```
+
+My fairness data is based off of the acs_income_nc which has 5,000 rows with each row being a single North Carolina Resident. This data was taken from the U.S. Census Bureau.\
+My file has `r scales::comma(nrow(fairness))` rows; after my data moves, `r scales::comma(nrow(prepared))`.
+
+### Residents with College Degrees have a Higher Median Income 
+
+```{=html}
+<!-- State the finding in one sentence as this slide's heading, then the
+figure. -->
+```
+
+```{r}
+#| label: finding-1
+#| ref.label: fig1
+#| fig-alt: "Dot-and-line chart of median income by education group, with Graduate degrees highest at about $70,000 and less than high school lowest at about $18,000."
+```
+
+### Income Varies Based on Gender and Education Level
+
+```{r}
+#| label: finding-2
+#| ref.label: fig2
+#| fig-alt: "Faceted bar chart with one panel per education group, comparing the percent of women and men earning more than $50,000. Men tend to have higher income at every education level."
+```
+
+### Residents with College Degrees Tend to Work More
+
+<!-- Two questions? You can remove this slide. -->
+
+```{r}
+#| label: finding-3
+#| ref.label: fig3
+#| fig-alt: "Dot plot with one pair of dots per education group, showing the percent of women (circles) and men (triangles) who work 35 or more hours a week. Men tend to work more hours a week at every education level."
+```
+
+## What it shows, and its limits
+
+<!-- Differences, not causes; small groups; what the data can't tell us. -->
+
+- My plots show how education level affects different things. Fig1 shows how it affects income overall. Fig2 shows how there is a gender income difference across all educational levels. And fig3 shows how residents with higher education tend to work more and that men tend to work more than women.
+- After joining all groups into reasonable education groups, there were mo small groups left in my data.
+
+## Why it matters
+
+These findings mean that if you are a man, there is a good chance you make more, but also work more, than a woman with a similar amount of education. The opposite is true for the women reading.
+
+## Sources and AI use
+
+<!-- Data citation, any new tool, one-line AI statement (or "none"). -->
+
+- AI use: None
