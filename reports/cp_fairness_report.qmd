@@ -159,7 +159,7 @@ level and gender.
 
 ## Figures
 
-### Residents with College Degrees have a Higher Median Income 
+### Residents with College Degrees have a Higher Median Income
 
 ```{r}
 #| label: fig1
@@ -202,7 +202,7 @@ Grammar line:\
 One row per education group and gender. Percentage full time = x axis.
 Education group = y axis. Gender = color and shape
 
-What it shows: \
+What it shows:\
 This plot reveals that the more educated you are the more hours you tend
 to work, and that men tend to work more across all education levels.
 

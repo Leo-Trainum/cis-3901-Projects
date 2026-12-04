@@ -1,0 +1,235 @@
+---
+title: "Challenge Project: Sports Data"
+subtitle: "CIS-3901 · Challenge Project"
+author: "Leo Trainum"
+date: today
+format:
+  html:
+    toc: true
+    code-fold: false
+    embed-resources: true
+execute:
+  echo: true
+  warning: false
+  message: false
+editor: 
+  markdown: 
+    wrap: 72
+---
+
+::: callout-important
+## Edit the code in the script. The report and the slides only read it.
+
+The code lives in `scripts/cp_sports.R`. Your words (questions,
+findings, limits) live in the report and the slides. Keep the code
+chunks here empty: on render, each one runs the script's code, so code
+typed into them is ignored. Fix the code in the script.
+:::
+
+```{r}
+#| label: project-root
+#| include: false
+# The report runs from reports/; this makes the code run from the project
+# folder, so the script's paths (data/...) work here too.
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+```
+
+```{r}
+#| label: read-script
+#| include: false
+# All the code lives in the script. Each empty chunk below takes the code
+# with that "## ---- name ----" label there, and shows it with its output.
+knitr::read_chunk(if (file.exists("scripts/cp_sports.R")) "scripts/cp_sports.R" else "../scripts/cp_sports.R")
+```
+
+```{r}
+#| label: setup
+#| include: false
+```
+
+```{r}
+#| label: helpers
+#| include: false
+```
+
+```{=html}
+<!--
+How to use this template
+- Replace every line that starts with "WRITE:" with your own sentences.
+- Replace "Your Name" above (a first name or initials is fine: this page is
+  public).
+- Replace each fig-alt with one sentence on what the reader should see in
+  YOUR figure.
+- Change code only in the script, never here: code typed into a chunk here
+  is ignored on render (the chunk runs the script's code).
+- Render, then commit and push (project page).
+-->
+```
+
+## Questions
+
+1.  Do different teams have different shot outcome rates?
+2.  Does a teams strength affect their average shot average?
+
+### Changes from my approved proposal
+
+None
+
+## Data
+
+Data is from SCORE sports repository. Each row is a shot attempt from
+the National Hockey League. My data has 45,853 rows (down from 160,573
+rows). My current data is a sample from the original data with 400 games
+chosen at random from the 1,401 games with every shot from those games.
+
+```{r}
+#| label: data
+```
+
+### Data move 1
+
+```{r}
+#| label: move1
+```
+
+What it does and why my question needs it:\
+This data move groups by team and turns counts of each shot outcome into
+rates. This is needed because each team total number of shots is
+different, which can throw off comparisons of just counts.
+
+### Data move 2
+
+<!-- Not using move 2 or 3? Delete its heading, chunk and line. -->
+
+```{r}
+#| label: move2
+```
+
+What it does and why my question needs it:\
+This move filters to keep only rows with both shot_distance and
+strength_code values, changes the strength code values to be more
+readable on the graph and n value labels for each group. This is needed
+because keeping rows will null values could possibly throw off the
+graph.
+
+### Data move 3
+
+```{r}
+#| label: move3
+```
+
+What it does and why my question needs it:\
+Move 3 finds the summarizes the shot distances for each strength value.
+Finding the mean, and the quartiles which is needed to compare which
+strength value has closer and farther goals on average.
+
+```{r}
+#| label: prepared
+#| include: false
+```
+
+## Figures
+
+### St. Louis Blues are the Most Efficient Scoring Team.
+
+```{r}
+#| label: fig1
+#| echo: false
+#| fig-alt: "Small-multiple bar charts for a selection of teams, one panel per team, each showing the share of that team's shot attempts that were goals, saved shots, missed shots and blocked shots. The teams are the lowest and highest goal-rate teams plus teams spread evenly between them."
+
+```
+
+Grammar line:\
+One row is one team and one shot outcome. The rate (%) = x axis. The
+outcome = y axis and fill. The team = panels
+
+What it shows:\
+This plot reveals that the St. Louis Blues are the most efficient team
+and the San Jose Sharks are the least efficient team.
+
+### Short Handed Teams Score from Farther.
+
+```{r}
+#| label: fig2
+#| echo: false
+#| fig-alt: "Box plots of shot distance for even strength, power play and short-handed shots, with a diamond marking each group's mean and labels for the 25th and 75th percentiles. Short handed teams scored from the farthest on average"
+
+```
+
+Grammar line:\
+One row is one shot attempt. Strength = x axis and fill. Shot distance =
+y axis (in feet)
+
+What it shows:\
+When a team is shorthanded (has less players) they score from about 20
+feet farther on average compared to when teams are even or have a power
+play.
+
+## Integrity audit
+
+```{=html}
+<!-- One row per final figure: at least two of the 14 codes (project page,
+Reference), one fix you made, and why. -->
+```
+
+| Figure | Codes it meets (at least two) | One fix I made | Why |
+|------------------|------------------|------------------|------------------|
+| 1 | I4, D3 | Reduced the number of teams show from 32 to 8 | 8 can show the variation in the teams but is much more readable and actually all fits on a single graph. |
+| 2 | D3, I2 | Added more labels, specifically Q25 and Q75 | More labels allows for better comparison and plot readability |
+|  |  |  |  |
+
+### Color check
+
+```{r}
+#| label: color-checks
+#| echo: false
+```
+
+### Before and after
+
+```{=html}
+<!-- Left: fig_before (the earlier version, in the script). Right: the
+final version: change fig1 in ref.label below to the figure it matches. -->
+```
+
+```{r}
+#| label: before-and-after
+#| ref.label: [fig_before, fig1]
+#| echo: false
+#| layout-ncol: 2
+#| fig-alt:
+#|   - "Shows the shot outcome % breakdown each period for the entire league."
+#|   - "Shows the shot outcome % breakdown team by team, not for the league as a whole."
+```
+
+How the change alters what a reader sees:\
+This change turns the plot from showing insight in the entire leagues
+shooting outcomes into shooting outcomes for each team in the league.
+
+## Limits
+
+There were no small groups in the data. Additionally the data can't tell
+us who won each game along with teams overall win loss records. So any
+question regarding that cannot be answered with this dataset
+
+## Why it matters
+
+These findings mean that if the reader is ever watching the NHL they
+know what teams are more likely to score when they shoot along with how
+far teams are likely to score from when they are in a power play or
+short handed.
+
+## Sources
+
+Yurko, R. (2023, March 23). *SCORE Sports Data Repository - National
+Hockey League shots*. Data.Scorenetwork.Org.
+https://data.scorenetwork.org/hockey/nhl-shots.html
+
+## Acknowledgments
+
+geeksforgeeks.org was extremely helpful along with stackoverflow.com and
+ggplot2.tidyverse.org
+
+## AI use
+
+AI use: none

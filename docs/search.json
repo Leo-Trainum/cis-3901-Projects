@@ -457,21 +457,21 @@
   {
     "objectID": "presentations/cp_fairness_slides.html",
     "href": "presentations/cp_fairness_slides.html",
-    "title": "WRITE: your title",
+    "title": "Leo Fairness Slides",
     "section": "",
     "text": "Q1: Do residents with higher education have a higher average income?\nQ2: Within each education level, what share of women and men earn more than $50,000?\nQ3: Within each education level, what share of women and of men work full-time (35 or more hours a week)"
   },
   {
     "objectID": "presentations/cp_fairness_slides.html#questions",
     "href": "presentations/cp_fairness_slides.html#questions",
-    "title": "WRITE: your title",
+    "title": "Leo Fairness Slides",
     "section": "",
     "text": "Q1: Do residents with higher education have a higher average income?\nQ2: Within each education level, what share of women and men earn more than $50,000?\nQ3: Within each education level, what share of women and of men work full-time (35 or more hours a week)"
   },
   {
     "objectID": "presentations/cp_fairness_slides.html#data",
     "href": "presentations/cp_fairness_slides.html#data",
-    "title": "WRITE: your title",
+    "title": "Leo Fairness Slides",
     "section": "Data",
     "text": "Data\n\nMy fairness data is based off of the acs_income_nc which has 5,000 rows with each row being a single North Carolina Resident. This data was taken from the U.S. Census Bureau.\nMy file has 5,000 rows; after my data moves, 6.\n\nResidents with College Degrees have a Higher Median Income\n\n\n\n\n\n\n\n\n\n\n\n\nIncome Varies Based on Gender and Education Level\n\n\n\n\n\n\n\n\n\n\n\nResidents with College Degrees Tend to Work More"
   },
@@ -499,22 +499,148 @@
   {
     "objectID": "presentations/cp_fairness_slides.html#what-it-shows-and-its-limits",
     "href": "presentations/cp_fairness_slides.html#what-it-shows-and-its-limits",
-    "title": "WRITE: your title",
+    "title": "Leo Fairness Slides",
     "section": "What it shows, and its limits",
     "text": "What it shows, and its limits\n\n\nMy plots show how education level affects different things. Fig1 shows how it affects income overall. Fig2 shows how there is a gender income difference across all educational levels. And fig3 shows how residents with higher education tend to work more and that men tend to work more than women.\nAfter joining all groups into reasonable education groups, there were mo small groups left in my data."
   },
   {
     "objectID": "presentations/cp_fairness_slides.html#why-it-matters",
     "href": "presentations/cp_fairness_slides.html#why-it-matters",
-    "title": "WRITE: your title",
+    "title": "Leo Fairness Slides",
     "section": "Why it matters",
     "text": "Why it matters\nThese findings mean that if you are a man, there is a good chance you make more, but also work more, than a woman with a similar amount of education. The opposite is true for the women reading."
   },
   {
     "objectID": "presentations/cp_fairness_slides.html#sources-and-ai-use",
     "href": "presentations/cp_fairness_slides.html#sources-and-ai-use",
-    "title": "WRITE: your title",
+    "title": "Leo Fairness Slides",
     "section": "Sources and AI use",
     "text": "Sources and AI use\n\n\nAI use: None"
+  },
+  {
+    "objectID": "reports/cp_sports_report.html",
+    "href": "reports/cp_sports_report.html",
+    "title": "Challenge Project: Sports Data",
+    "section": "",
+    "text": "ImportantEdit the code in the script. The report and the slides only read it.\n\n\n\nThe code lives in scripts/cp_sports.R. Your words (questions, findings, limits) live in the report and the slides. Keep the code chunks here empty: on render, each one runs the script’s code, so code typed into them is ignored. Fix the code in the script."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#questions",
+    "href": "reports/cp_sports_report.html#questions",
+    "title": "Challenge Project: Sports Data",
+    "section": "Questions",
+    "text": "Questions\n\nDo different teams have different shot outcome rates?\nDoes a teams strength affect their average shot average?\n\n\nChanges from my approved proposal\nNone"
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#data",
+    "href": "reports/cp_sports_report.html#data",
+    "title": "Challenge Project: Sports Data",
+    "section": "Data",
+    "text": "Data\nData is from SCORE sports repository. Each row is a shot attempt from the National Hockey League. My data has 45,853 rows (down from 160,573 rows). My current data is a sample from the original data with 400 games chosen at random from the 1,401 games with every shot from those games.\n\nput_in_place(\"sports.csv\")\n\nsports &lt;- read_csv(\"data/sports.csv\", show_col_types = FALSE)\n\nif (looks_damaged(sports)) {\n  stop(\"Your data file looks damaged (each row in one column): it may \",\n       \"have been re-saved by a spreadsheet app. Ask your instructor for a \",\n       \"fresh copy.\", call. = FALSE)\n}\n\n# Your columns (name, type, how many different values, how many missing).\n# Never put a name, bib, team or judge column in a figure, table or\n# slide: those are private people (project page, Privacy).\nshow_columns(sports)\n\n# A tibble: 23 × 4\n   column                   type      values missing\n   &lt;chr&gt;                    &lt;chr&gt;      &lt;int&gt;   &lt;int&gt;\n 1 row_id                   numeric    45853       0\n 2 game_id                  numeric      400       0\n 3 description              character  34934       0\n 4 shot_outcome             character      4       0\n 5 period                   numeric        5       0\n 6 period_seconds_remaining numeric     1198       0\n 7 game_seconds_remaining   numeric     3846       0\n 8 home_score               numeric       12       0\n 9 away_score               numeric       10       0\n10 home_name                character     32       0\n11 away_name                character     32       0\n12 event_team               character     32       0\n13 event_goalie_name        character    102   20477\n14 empty_net                logical        3   43315\n15 event_player_1_name      character    926       0\n16 event_player_1_type      character      2       0\n17 event_player_2_name      character    963      96\n18 event_player_2_type      character      5      96\n19 strength_code            character      4      83\n20 x_fixed                  numeric      199       5\n21 y_fixed                  numeric       86       5\n22 shot_distance            numeric     1296   11005\n23 shot_angle               numeric      850   11005\n\n\n\nData move 1\n\n# Why my question needs this: This divides each teams shot outcomes by their total shots, so that we have rates and not counts of shots outcomes\n# This is needed for question 1 because rates are easier to compare than counts as counts can be unequal.\nmove1 &lt;- sports %&gt;%\n  count(event_team, shot_outcome) %&gt;%\n  group_by(event_team) %&gt;%\n  mutate(team_n = sum(n),\n         rate   = n / team_n) %&gt;%\n  ungroup() %&gt;%\n  mutate(\n    outcome    = factor(shot_outcome,\n                        levels = c(\"GOAL\", \"SHOT\", \"MISSED_SHOT\", \"BLOCKED_SHOT\"),\n                        labels = c(\"Goal\", \"Shot on goal (saved)\", \"Missed shot\", \"Blocked shot\")),\n    team_label = paste0(event_team, \"\\nn = \", scales::comma(team_n))\n  )\n\n# Example: move1 &lt;- sports %&gt;% filter(...)\n# show_change(sports, move1, group = ...)\n\nWhat it does and why my question needs it:\nThis data move groups by team and turns counts of each shot outcome into rates. This is needed because each team total number of shots is different, which can throw off comparisons of just counts.\n\n\nData move 2\n\n\n# Why my question needs this: This keeps only the rows with shot distance and strength code values and is necessary because those values are what question 2 is examining.\n# It also changes the strength_code labels to be much more readable.\nmove2 &lt;- sports %&gt;%\n  filter(!is.na(shot_distance), !is.na(strength_code)) %&gt;%\n  mutate(strength_label = factor(strength_code,\n                                 levels = c(\"EV\", \"PP\", \"SH\"),\n                                 labels = c(\"Even strength\", \"Power play\", \"Short-handed\"))) %&gt;%\n  add_count(strength_label, name = \"group_n\") %&gt;%\n  mutate(x_label = paste0(strength_label, \"\\nn = \", scales::comma(group_n)),\n         x_label = forcats::fct_reorder(x_label, as.integer(strength_label)))\n\n# Example: move2 &lt;- move1 %&gt;% mutate(...)\n# show_change(move1, move2, group = ...)\n\nWhat it does and why my question needs it:\nThis move filters to keep only rows with both shot_distance and strength_code values, changes the strength code values to be more readable on the graph and n value labels for each group. This is needed because keeping rows will null values could possibly throw off the graph.\n\n\nData move 3\n\n# Why my question needs this: This move is needed because it gives the avg shot distance for each strength, which is what will be compared in question 2.\nmove3 &lt;- move2 %&gt;%\n  group_by(strength_label, x_label) %&gt;%\n  summarize(n = n(),\n            mean_dist   = mean(shot_distance),\n            median_dist = median(shot_distance),\n            q25         = quantile(shot_distance, 0.25),\n            q75         = quantile(shot_distance, 0.75),\n            .groups = \"drop\")\n\n# Example: move3 &lt;- move2 %&gt;% filter(...)\n# show_change(move2, move3, group = ...)\n\nWhat it does and why my question needs it:\nMove 3 finds the summarizes the shot distances for each strength value. Finding the mean, and the quartiles which is needed to compare which strength value has closer and farther goals on average."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#figures",
+    "href": "reports/cp_sports_report.html#figures",
+    "title": "Challenge Project: Sports Data",
+    "section": "Figures",
+    "text": "Figures\n\nSt. Louis Blues are the Most Efficient Scoring Team.\n\n\n\n\n\n\n\n\n\nGrammar line:\nOne row is one team and one shot outcome. The rate (%) = x axis. The outcome = y axis and fill. The team = panels\nWhat it shows:\nThis plot reveals that the St. Louis Blues are the most efficient team and the San Jose Sharks are the least efficient team.\n\n\nShort Handed Teams Score from Farther.\n\n\n\n\n\n\n\n\n\nGrammar line:\nOne row is one shot attempt. Strength = x axis and fill. Shot distance = y axis (in feet)\nWhat it shows:\nWhen a team is shorthanded (has less players) they score from about 20 feet farther on average compared to when teams are even or have a power play."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#integrity-audit",
+    "href": "reports/cp_sports_report.html#integrity-audit",
+    "title": "Challenge Project: Sports Data",
+    "section": "Integrity audit",
+    "text": "Integrity audit\n\n\n\n\n\n\n\n\n\n\nFigure\nCodes it meets (at least two)\nOne fix I made\nWhy\n\n\n\n\n1\nI4, D3\nReduced the number of teams show from 32 to 8\n8 can show the variation in the teams but is much more readable and actually all fits on a single graph.\n\n\n2\nD3, I2\nAdded more labels, specifically Q25 and Q75\nMore labels allows for better comparison and plot readability\n\n\n\n\n\n\n\n\n\n\nColor check\n\n\n\nfig1: 4 colors. The red-green simulations come from a validated model;\nthe blue-yellow one is an approximation.\n# A tibble: 3 × 3\n  view                      smallest_difference at_least_20\n  &lt;chr&gt;                                   &lt;dbl&gt; &lt;chr&gt;      \n1 Red-green (deuteranopia)                 24.6 Yes        \n2 Red-green (protanopia)                   33   Yes        \n3 Blue-yellow (approximate)                29.5 Yes        \n\nfig2: 3 colors. The red-green simulations come from a validated model;\nthe blue-yellow one is an approximation.\n# A tibble: 3 × 3\n  view                      smallest_difference at_least_20\n  &lt;chr&gt;                                   &lt;dbl&gt; &lt;chr&gt;      \n1 Red-green (deuteranopia)                 41.9 Yes        \n2 Red-green (protanopia)                   55   Yes        \n3 Blue-yellow (approximate)                60.4 Yes        \n\n\n\n\nBefore and after\n\n\n\n\n\n\n\n\n\n\n\nHow the change alters what a reader sees:\nThis change turns the plot from showing insight in the entire leagues shooting outcomes into shooting outcomes for each team in the league."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#limits",
+    "href": "reports/cp_sports_report.html#limits",
+    "title": "Challenge Project: Sports Data",
+    "section": "Limits",
+    "text": "Limits\nThere were no small groups in the data. Additionally the data can’t tell us who won each game along with teams overall win loss records. So any question regarding that cannot be answered with this dataset"
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#why-it-matters",
+    "href": "reports/cp_sports_report.html#why-it-matters",
+    "title": "Challenge Project: Sports Data",
+    "section": "Why it matters",
+    "text": "Why it matters\nThese findings mean that if the reader is ever watching the NHL they know what teams are more likely to score when they shoot along with how far teams are likely to score from when they are in a power play or short handed."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#sources",
+    "href": "reports/cp_sports_report.html#sources",
+    "title": "Challenge Project: Sports Data",
+    "section": "Sources",
+    "text": "Sources\nYurko, R. (2023, March 23). SCORE Sports Data Repository - National Hockey League shots. Data.Scorenetwork.Org. https://data.scorenetwork.org/hockey/nhl-shots.html"
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#acknowledgments",
+    "href": "reports/cp_sports_report.html#acknowledgments",
+    "title": "Challenge Project: Sports Data",
+    "section": "Acknowledgments",
+    "text": "Acknowledgments\ngeeksforgeeks.org was extremely helpful along with stackoverflow.com and ggplot2.tidyverse.org"
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#ai-use",
+    "href": "reports/cp_sports_report.html#ai-use",
+    "title": "Challenge Project: Sports Data",
+    "section": "AI use",
+    "text": "AI use\nAI use: none"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html",
+    "href": "presentations/cp_sports_slides.html",
+    "title": "National Hockey League Shot Breakdown",
+    "section": "",
+    "text": "Do different teams have different shot outcome rates?\nDoes a teams strength affect their average shot average?"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#questions",
+    "href": "presentations/cp_sports_slides.html#questions",
+    "title": "National Hockey League Shot Breakdown",
+    "section": "Question(s)",
+    "text": "Question(s)\n\n\nDo different teams have different shot outcome rates?\nDoes a teams strength affect their average shot average?"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#data",
+    "href": "presentations/cp_sports_slides.html#data",
+    "title": "National Hockey League Shot Breakdown",
+    "section": "Data",
+    "text": "Data\n\nData is from SCORE sports repository. Each row is a shot attempt from the National Hockey League. My data has 45,853 rows (down from 160,573 rows). My current data is a sample from the original data with 400 games chosen at random from the 1,401 games with every shot from those games. My file has 45,853 rows; after my data moves, 3."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#what-it-shows-and-its-limits",
+    "href": "presentations/cp_sports_slides.html#what-it-shows-and-its-limits",
+    "title": "National Hockey League Shot Breakdown",
+    "section": "What it shows, and its limits",
+    "text": "What it shows, and its limits\n\nThere were no small groups in the data. Additionally the data can’t tell us who won each game along with teams overall win loss records. So any question regarding that cannot be answered with this dataset,"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#why-it-matters",
+    "href": "presentations/cp_sports_slides.html#why-it-matters",
+    "title": "National Hockey League Shot Breakdown",
+    "section": "Why it matters",
+    "text": "Why it matters\nThese findings mean that if the reader is ever watching the NHL they know what teams are more likely to score when they shoot along with how far teams are likely to score from when they are in a power play or short handed."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#sources-and-ai-use",
+    "href": "presentations/cp_sports_slides.html#sources-and-ai-use",
+    "title": "National Hockey League Shot Breakdown",
+    "section": "Sources and AI use",
+    "text": "Sources and AI use\n\nAI use: None"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#q1",
+    "href": "presentations/cp_sports_slides.html#q1",
+    "title": "National Hockey League Shot Breakdown",
+    "section": "Q1",
+    "text": "Q1\nSt. Louis Blues are the Most Efficient Scoring Team."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#q2",
+    "href": "presentations/cp_sports_slides.html#q2",
+    "title": "National Hockey League Shot Breakdown",
+    "section": "Q2",
+    "text": "Q2\nShort Handed Teams Score from Farther."
   }
 ]

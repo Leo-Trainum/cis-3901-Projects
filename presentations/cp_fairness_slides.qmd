@@ -79,7 +79,7 @@ filtered. -->
 My fairness data is based off of the acs_income_nc which has 5,000 rows with each row being a single North Carolina Resident. This data was taken from the U.S. Census Bureau.\
 My file has `r scales::comma(nrow(fairness))` rows; after my data moves, `r scales::comma(nrow(prepared))`.
 
-### Residents with College Degrees have a Higher Median Income 
+### Residents with College Degrees have a Higher Median Income
 
 ```{=html}
 <!-- State the finding in one sentence as this slide's heading, then the
